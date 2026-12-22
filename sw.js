@@ -1,6 +1,6 @@
 
-const cache = "lifeos-static-89ede5c9c5fe2407";
-const assets = ["/","/assets/index-B2fOFKa-.css","/assets/react-Bm1MItZe.js","/assets/storage-C2f1wNtN.js","/assets/lunar-BMEgDwEB.js","/assets/charts-ChMfyfGt.js","/assets/index-BaQ9pbP2.js","/assets/Finance--tMCT_17.js","/assets/Docs-DvPypEFd.js","/assets/chevron-down-CTCgf0s4.js","/index.html","/apple-touch-icon.png","/icon-192.png","/icon-512.png","/icon.svg","/landscape.svg","/lifeos.mobileconfig","/manifest.webmanifest"];
+const cache = "lifeos-static-932b6c2983ead8f8";
+const assets = ["/","/assets/index-B2fOFKa-.css","/assets/react-Bm1MItZe.js","/assets/storage-C2f1wNtN.js","/assets/lunar-BMEgDwEB.js","/assets/charts-ChMfyfGt.js","/assets/index-Bii4-h-l.js","/assets/Finance-BLEZPhp2.js","/assets/Docs-CjzvCDtR.js","/assets/chevron-down-BQECbbwl.js","/index.html","/apple-touch-icon.png","/icon-192.png","/icon-512.png","/icon.svg","/landscape.svg","/lifeos.mobileconfig","/manifest.webmanifest"];
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(cache).then(store =>
