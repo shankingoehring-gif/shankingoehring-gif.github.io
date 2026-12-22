@@ -1,8 +1,12 @@
 
-const cache = "lifeos-static-3a6f3627ca7dacb2";
-const assets = ["/","/assets/index-D9TvFiF8.css","/assets/react-Bm1MItZe.js","/assets/storage-C2f1wNtN.js","/assets/lunar-BMEgDwEB.js","/assets/charts-ChMfyfGt.js","/assets/index-DMgAB2fd.js","/assets/Finance-B-zQSqUC.js","/assets/Docs-BdIcD1bf.js","/assets/chevron-down-BeSnlKuZ.js","/index.html","/apple-touch-icon.png","/icon-192.png","/icon-512.png","/icon.svg","/landscape.svg","/lifeos.mobileconfig","/manifest.webmanifest"];
+const cache = "lifeos-static-89ede5c9c5fe2407";
+const assets = ["/","/assets/index-B2fOFKa-.css","/assets/react-Bm1MItZe.js","/assets/storage-C2f1wNtN.js","/assets/lunar-BMEgDwEB.js","/assets/charts-ChMfyfGt.js","/assets/index-BaQ9pbP2.js","/assets/Finance--tMCT_17.js","/assets/Docs-DvPypEFd.js","/assets/chevron-down-CTCgf0s4.js","/index.html","/apple-touch-icon.png","/icon-192.png","/icon-512.png","/icon.svg","/landscape.svg","/lifeos.mobileconfig","/manifest.webmanifest"];
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cache).then(store => store.addAll(assets)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches.open(cache).then(store =>
+      Promise.all(assets.map(url => store.add(url).catch(() => undefined)))
+    ).then(() => self.skipWaiting())
+  );
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(names => Promise.all(
@@ -15,7 +19,18 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
   const fromBuild = path => caches.open(cache).then(store => store.match(path, {ignoreVary: true}));
   if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).catch(() => fromBuild('/index.html')));
+    event.respondWith(
+      Promise.race([
+        fetch(request, { cache: 'no-store' }).then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(cache).then(store => store.put('/index.html', copy)).catch(() => {});
+          }
+          return res;
+        }),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 4000))
+      ]).catch(() => fromBuild('/index.html').then(hit => hit || fetch(request)))
+    );
   } else if (!url.search && assets.includes(url.pathname)) {
     event.respondWith(fromBuild(url.pathname).then(hit => hit || fetch(request)));
   }
